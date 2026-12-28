@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tranqui · Bloquea los anuncios de tus apps en Android</title>
+<meta name="description" content="App gratuita para Android que bloquea anuncios y rastreadores dentro de tus apps, sin root y sin cuentas.">
+<meta name="theme-color" content="#0B7A5B">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Tranqui">
+<meta property="og:description" content="Bloquea los anuncios de tus apps en Android, sin root y sin cuentas.">
+<meta property="og:url" content="https://jansendev.github.io/tranqui-web/">
+<meta property="og:image" content="https://jansendev.github.io/tranqui-web/compartir.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="hero">
+  <nav class="ancho" aria-label="Secciones">
+    <a class="marca" href="#inicio"><img src="icono.svg" alt="" width="36" height="36">Tranqui</a>
+    <a href="#como">Cómo funciona</a>
+    <a href="#limites">Límites</a>
+    <a href="#instalar">Instalar</a>
+  </nav>
+  <div class="ancho portada" id="inicio">
+    <div class="mensaje">
+      <h1>Tus apps, sin tanto anuncio</h1>
+      <p class="entrada">Enciende Tranqui una vez y bloquea anuncios y rastreadores en las apps de tu Android. Sin root y sin cuentas.</p>
+      <a class="descarga" id="descarga" href="https://github.com/JansenDev/tranqui-web/releases/latest/download/Tranqui.apk">Descargar para Android</a>
+      <p class="version" id="version">Gratis. Para Android 8 o posterior.</p>
+    </div>
+    <div class="demo activo" id="demo">
+      <button class="interruptor" id="interruptor" type="button" role="switch" aria-checked="true" aria-label="Bloqueo de ejemplo">
+        <span><b id="estado">Bloqueo activo</b><small>Tócalo y mira la app de abajo</small></span><i aria-hidden="true"></i>
+      </button>
+      <div class="movil" role="img" aria-label="App del tiempo de ejemplo. Con el bloqueo apagado se llena de anuncios; con el bloqueo activo queda limpia.">
+        <div class="anuncio franja"><div><p>¡¡GANASTE!! Toca aquí</p></div></div>
+        <div class="tiempo"><p>Hoy</p><strong>21°</strong><p>Despejado toda la tarde</p></div>
+        <div class="anuncio cuadro"><div><p>Tu móvil está LENTO<b>LIMPIAR YA</b></p></div></div>
+        <div class="horas"><p>15 h<b>22°</b></p><p>18 h<b>20°</b></p><p>21 h<b>17°</b></p><p>0 h<b>15°</b></p></div>
+        <div class="anuncio franja otra"><div><p>Juega gratis 3 segundos</p></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="como"><div class="ancho dos">
+  <div>
+    <h2>Ves qué pide cada app, y tú decides</h2>
+    <p class="guia">Para mostrar un anuncio, una app primero pregunta dónde está su servidor. Tranqui reconoce esa pregunta y no la deja llegar.</p>
+    <p class="guia">Si algo deja de funcionar, toca el dominio en el registro y permítelo para siempre.</p>
+  </div>
+  <div class="registro">
+    <p class="no"><b>googleads.g.doubleclick.net</b><span>Bloqueado · El tiempo</span></p>
+    <p><b>api.open-meteo.com</b><span>Permitido · El tiempo</span></p>
+    <p class="no"><b>unityads.unity3d.com</b><span>Bloqueado · Bloques</span></p>
+    <p class="no"><b>app-measurement.com</b><span>Bloqueado · Linterna</span></p>
+  </div>
+</div></section>
+
+<section class="privado"><div class="ancho">
+  <h2>Tu navegación no pasa por nosotros</h2>
+  <dl>
+    <div><dt>Una VPN que no sale del teléfono</dt><dd>Android la muestra como VPN, pero no te conecta a ningún servidor nuestro. Solo revisa las preguntas de dominios; fotos, mensajes y videos van por tu red de siempre.</dd></div>
+    <div><dt>El registro no se guarda</dt><dd>Las últimas 300 consultas viven en la memoria y se pierden al cerrar la app. Solo se conservan el total de bloqueos y los dominios que permites.</dd></div>
+    <div><dt>Consultas cifradas</dt><dd>Los dominios permitidos se resuelven con el DNS cifrado de Cloudflare. Si tu red no lo admite, se usa el de tu red, sin cifrar.</dd></div>
+    <div><dt>Listas públicas</dt><dd>Incluye más de 90.000 dominios de <a href="https://github.com/StevenBlack/hosts">StevenBlack</a> y descarga la lista ampliada de <a href="https://github.com/hagezi/dns-blocklists">HaGeZi</a>.</dd></div>
+  </dl>
+</div></section>
+
+<section id="limites"><div class="ancho dos">
+  <h2>Lo que no puede quitar</h2>
+  <div>
+    <p class="apps">YouTube, Instagram, Facebook y TikTok</p>
+    <p>Sus anuncios salen de los mismos servidores que los videos y las fotos: bloquearlos dejaría la app sin contenido.</p>
+    <ul>
+      <li>Android solo permite una VPN a la vez. Si enciendes otra, Tranqui se apaga.</li>
+      <li>Con un DNS privado fijo, Android se salta el bloqueo. La app te avisa si lo tienes.</li>
+      <li>En algunas apps queda vacío el hueco del anuncio.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="instalar" id="instalar"><div class="ancho dos">
+  <div>
+    <h2>Lista en un minuto</h2>
+    <p class="guia">No está en Google Play, así que tu teléfono pedirá confirmar la instalación.</p>
+  </div>
+  <ol>
+    <li><b>Abre el archivo descargado</b> y permite instalar apps desde tu navegador.</li>
+    <li><b>Enciende el interruptor</b> y acepta el permiso de VPN.</li>
+    <li><b>Cierra y vuelve a abrir</b> las apps que ya tenías en uso.</li>
+  </ol>
+</div></section>
+</main>
+
+<footer><div class="ancho">
+  <span>Tranqui, de JansenDev</span>
+  <a href="https://github.com/JansenDev/tranqui-web/releases">Todas las versiones</a>
+  <a href="https://jansendev.github.io/apps/">Más programas</a>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
